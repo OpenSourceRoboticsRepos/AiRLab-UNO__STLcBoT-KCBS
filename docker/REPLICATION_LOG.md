@@ -106,7 +106,8 @@ A rendered PNG of a bugtrap_8n STBOW plan looked plausible (8 robots reach their
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2026/repos/AiRLab-UNO__STLcBoT-KCBS
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/AiRLab-UNO__STLcBoT-KCBS.git
+cd AiRLab-UNO__STLcBoT-KCBS
 docker build --progress=plain -t osrr/airlab-uno__stlcbot-kcbs:demo .
 docker run --rm --name osrr_stlbow --user $(id -u):$(id -g) -v $PWD/out:/out osrr/airlab-uno__stlcbot-kcbs:demo
 # knobs: -e ENVS="simple_4n circle_12n" -e RUNS=10 -e SOLVER_TIME=30 -e PLANNERS="STBOW KRRT"
