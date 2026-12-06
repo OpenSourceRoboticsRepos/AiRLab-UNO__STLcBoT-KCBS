@@ -10,7 +10,7 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/summarize.py, docker/plan_stats.py, docker/render_plan.py
 base_image: ubuntu:24.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (test/*.yaml scenarios)
 demo: 6 task/motion planner combos (KCBS/STLCBS/PP x RRT/BOW) on simple_4n, circle_4n, bugtrap_8n, forest_8n, 3 runs each, 10 s limit; single-robot BOW test; headless PNG of one plan
 run_command: docker build --progress=plain -t osrr/airlab-uno__stlcbot-kcbs:demo . && docker run --rm --name osrr_stlbow --user $(id -u):$(id -g) -v $PWD/out:/out osrr/airlab-uno__stlcbot-kcbs:demo
@@ -20,7 +20,7 @@ fixes: limbo (header-only BO lib) missing from repo (gitignored) -> cloned resib
 image_size: 2.15 GB
 build_minutes: 3
 work_minutes: 35
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
