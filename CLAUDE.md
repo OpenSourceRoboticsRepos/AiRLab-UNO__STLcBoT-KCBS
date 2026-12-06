@@ -50,3 +50,10 @@ docker build --progress=plain -t osrr/airlab-uno__stlcbot-kcbs:demo .
 docker run --rm --name osrr_stlbow --user $(id -u):$(id -g) -v $PWD/out:/out osrr/airlab-uno__stlcbot-kcbs:demo
 ```
 Env knobs: ENVS, RUNS, SOLVER_TIME, PLANNERS. No GPU, no ROS.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/airlab-uno__stlcbot-kcbs:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/airlab-uno__stlcbot-kcbs:demo osrr/airlab-uno__stlcbot-kcbs:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
